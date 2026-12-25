@@ -11,6 +11,12 @@ POST /webhook/ticket  ──►  n8n (container)  ──►  triage API (contain
                       Handle failure ──► Reply: 400 invalid ticket / 502 service unavailable
 ```
 
+## Demo
+
+![Five support tickets going through the n8n workflow](docs/n8n-demo.gif)
+
+Five tickets sent to the running workflow, with Llama 3.1 8B: one each for the support queue and the product backlog, two escalations and one rejected. In ticket 4 the model rates a removed emergency contact as a medium account issue, and the keyword safety net escalates it. The caption bar was added for the recording, and page loads between tickets are cut. [Video version](docs/n8n-demo.mp4) (58 seconds).
+
 ## Results
 
 30 labelled tickets (12 German, 18 English, 5 per category), run at temperature 0 with a fixed seed.
@@ -119,6 +125,7 @@ src/triage/        schema, model client, API, safety net, routing rules
 n8n/workflows/     the n8n workflow
 eval/              labelled tickets, evaluation script, results
 tests/             pytest suite (37 tests)
+docs/              the demo recording
 Dockerfile         the API image
 docker-compose.yml the API and n8n
 ```
