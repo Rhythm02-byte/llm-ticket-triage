@@ -122,3 +122,7 @@ tests/             pytest suite (37 tests)
 Dockerfile         the API image
 docker-compose.yml the API and n8n
 ```
+
+## How this was built
+
+Solo project, built with Claude Code. I chose the design, reviewed the code and ran the tests.
